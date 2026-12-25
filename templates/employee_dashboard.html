@@ -1,0 +1,1327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard - ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #243447;
+            --navy-light: #344e69;
+            --red: #c62838;
+            --red-dark: #a51e2b;
+            --background: #f3f6fa;
+            --text: #34495e;
+            --muted: #8390a0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ================= NAVIGATION BAR ================= */
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+            position: relative;
+            z-index: 5;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 9px;
+            background: var(--red);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 21px;
+            box-shadow: 0 4px 12px rgba(198, 40, 56, 0.3);
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #ff737e;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-label {
+            color: #d5dfe9;
+            font-size: 13px;
+        }
+
+        .logout {
+            display: inline-block;
+            padding: 10px 17px;
+            background: var(--red);
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout:hover {
+            background: #e24453;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(198, 40, 56, 0.25);
+        }
+
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            max-width: 1350px;
+            margin: 0 auto;
+            padding: 32px 5%;
+        }
+
+
+        /* ================= WELCOME SECTION ================= */
+
+        .welcome-section {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.5fr 0.8fr;
+            align-items: center;
+            gap: 30px;
+
+            background: linear-gradient(
+                120deg,
+                #243447,
+                #344e69
+            );
+
+            color: white;
+            padding: 35px 38px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            min-height: 225px;
+
+            box-shadow: 0 7px 22px rgba(36, 52, 71, 0.15);
+
+            animation: slideDown 0.7s ease;
+        }
+
+        .welcome-section::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(198, 40, 56, 0.14);
+            top: -130px;
+            right: 18%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            bottom: -105px;
+            right: -40px;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            animation: slideLeft 0.8s ease;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ff9aa1;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .welcome-content h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .welcome-content h1 span {
+            color: #ff737e;
+        }
+
+        .welcome-content p {
+            color: #d5dfe9;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 550px;
+            margin-bottom: 23px;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            padding: 13px 23px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            background: linear-gradient(135deg, #e24453, #b51f30);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 17px rgba(198, 40, 56, 0.3);
+        }
+
+
+        /* ================= EMPLOYEE PROFILE ================= */
+
+        .profile-card {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 23px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            animation: slideRight 0.9s ease;
+        }
+
+        .profile-avatar {
+            width: 66px;
+            height: 66px;
+            min-width: 66px;
+            background: #c62838;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-details h3 {
+            font-size: 17px;
+            margin-bottom: 7px;
+            color: white;
+        }
+
+        .profile-details p {
+            font-size: 12px;
+            color: #d5dfe9;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-label {
+            display: inline-block;
+            color: #ff9aa1;
+            font-size: 11px;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+
+        /* ================= SECTION HEADING ================= */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 21px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .heading-line {
+            width: 48px;
+            height: 3px;
+            background: var(--red);
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+
+        /* ================= STATISTICS CARDS ================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 19px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            padding: 23px 20px;
+            border-radius: 11px;
+            box-shadow: 0 3px 13px rgba(36, 52, 71, 0.06);
+            border-bottom: 3px solid transparent;
+
+            animation: fadeUp 0.7s ease both;
+
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 11px 23px rgba(36, 52, 71, 0.12);
+            border-bottom-color: var(--red);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: #718096;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 39px;
+            height: 39px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: rotate(-8deg) scale(1.1);
+        }
+
+        .icon-total {
+            background: #eaf0f8;
+            color: #243f61;
+        }
+
+        .icon-pending {
+            background: #fff5dc;
+            color: #a66b00;
+        }
+
+        .icon-approved {
+            background: #e8f7ee;
+            color: #23834b;
+        }
+
+        .icon-rejected {
+            background: #fff0f1;
+            color: #c62838;
+        }
+
+        .card h2 {
+            color: var(--navy);
+            font-size: 31px;
+            margin-top: 17px;
+        }
+
+        .card-caption {
+            color: #9aa5b1;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+
+        /* ================= LEAVE BALANCE CARDS ================= */
+
+        .balance-section {
+            margin-bottom: 35px;
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .balance-card {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            padding: 25px;
+            border-radius: 11px;
+            box-shadow: 0 3px 13px rgba(36, 52, 71, 0.06);
+
+            border-left: 4px solid var(--red);
+
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .balance-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 22px rgba(36, 52, 71, 0.11);
+        }
+
+        .balance-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .balance-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .balance-card h3 {
+            color: var(--navy);
+            font-size: 17px;
+            margin-bottom: 19px;
+        }
+
+        .available-number {
+            font-size: 34px;
+            font-weight: bold;
+            color: var(--red);
+        }
+
+        .available-label {
+            color: #8995a4;
+            font-size: 11px;
+            margin-top: 4px;
+            margin-bottom: 20px;
+        }
+
+        .balance-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            border-top: 1px solid #edf0f4;
+            padding-top: 15px;
+        }
+
+        .balance-detail-label {
+            color: #8290a0;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .balance-detail-value {
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .balance-empty {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            box-shadow: 0 3px 13px rgba(36, 52, 71, 0.06);
+        }
+
+
+        /* ================= TABLE SECTION ================= */
+
+        .section {
+            background: white;
+            padding: 27px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 3px 14px rgba(36, 52, 71, 0.06);
+
+            animation: fadeUp 0.8s ease;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 8px 22px rgba(36, 52, 71, 0.10);
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e7ebf0;
+            border-radius: 9px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: var(--navy);
+            color: white;
+            padding: 16px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 14px;
+            color: #59697b;
+            font-size: 13px;
+            border-bottom: 1px solid #e9edf2;
+            line-height: 1.6;
+        }
+
+        tbody tr {
+            transition: background-color 0.25s ease;
+        }
+
+        tbody tr:hover {
+            background: #fff4f5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+
+        /* ================= STATUS BADGES ================= */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff5dc;
+            color: #946000;
+            border: 1px solid #f0dfad;
+        }
+
+        .status-approved {
+            background: #e8f7ee;
+            color: #237847;
+            border: 1px solid #c6e9d2;
+        }
+
+        .status-rejected {
+            background: #fff0f1;
+            color: #a51e2b;
+            border: 1px solid #f1c6cb;
+        }
+
+        /* ================= EMPTY TABLE ================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 38px 20px;
+            color: #8290a0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 28px;
+            color: #c62838;
+            margin-bottom: 10px;
+        }
+
+
+        /* ================= BOTTOM INFORMATION ================= */
+
+        .info-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #fff0f1;
+            padding: 20px 23px;
+            border-left: 4px solid var(--red);
+            border-radius: 9px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 39px;
+            height: 39px;
+            min-width: 39px;
+            background: #c62838;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .info-banner h3 {
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .info-banner p {
+            color: #78656a;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: var(--navy);
+            color: #d5dfe9;
+            text-align: center;
+            padding: 21px;
+            margin-top: 35px;
+            font-size: 12px;
+            border-radius: 9px;
+        }
+
+        footer span {
+            color: #ff737e;
+            font-weight: 600;
+        }
+
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(22px);
+            }
+        }
+
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 950px) {
+
+            .welcome-section {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .profile-card {
+                max-width: 430px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .balance-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 14px 5%;
+                flex-wrap: wrap;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .container {
+                padding: 22px 15px;
+            }
+
+            .welcome-section {
+                padding: 26px 21px;
+            }
+
+            .welcome-content h1 {
+                font-size: 24px;
+            }
+
+            .welcome-content p {
+                font-size: 13px;
+            }
+
+            .profile-card {
+                padding: 18px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .card {
+                padding: 17px 14px;
+            }
+
+            .card h2 {
+                font-size: 25px;
+            }
+
+            .card h3 {
+                font-size: 11px;
+            }
+
+            .card-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 15px;
+            }
+
+            .balance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px 14px;
+            }
+
+            .section-heading h2 {
+                font-size: 18px;
+            }
+
+            .section-heading p {
+                font-size: 11px;
+            }
+
+            .info-banner {
+                align-items: flex-start;
+                padding: 16px;
+            }
+
+        }
+
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <div class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                E
+            </div>
+
+            <h2>
+                ELMS <span>PORTAL</span>
+            </h2>
+
+        </div>
+
+        <div class="nav-right">
+
+            <span class="nav-label">
+                Employee Workspace
+            </span>
+
+            <a href="/logout" class="logout">
+                Logout &#8594;
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- ================= WELCOME SECTION ================= -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <div class="welcome-tag">
+                    EMPLOYEE SELF-SERVICE PORTAL
+                </div>
+
+                <h1>
+                    Welcome back,
+                    <span>{{ employee.name }}!</span>
+                </h1>
+
+                <p>
+                    Manage your leave applications, monitor your leave
+                    balance, and keep track of your request history
+                    through your personal employee dashboard.
+                </p>
+
+                <a href="/apply_leave" class="apply-btn">
+                    + Apply for Leave
+                </a>
+
+            </div>
+
+
+            <!-- EMPLOYEE PROFILE -->
+
+            <div class="profile-card">
+
+                <div class="profile-avatar">
+                    {{ employee.name[0]|upper }}
+                </div>
+
+                <div class="profile-details">
+
+                    <h3>{{ employee.name }}</h3>
+
+                    <p>
+                        {{ employee.email }}
+                    </p>
+
+                    <p>
+                        Employee ID: {{ employee.emp_id }}
+                    </p>
+
+                    <span class="profile-label">
+                        REGISTERED EMPLOYEE
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REQUEST STATISTICS ================= -->
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Leave Request Overview</h2>
+
+                <div class="heading-line"></div>
+            </div>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <!-- TOTAL REQUESTS -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <h3>Total Requests</h3>
+
+                    <div class="card-icon icon-total">
+                        #
+                    </div>
+
+                </div>
+
+                <h2>{{ total_requests }}</h2>
+
+                <p class="card-caption">
+                    All submitted applications
+                </p>
+
+            </div>
+
+
+            <!-- PENDING REQUESTS -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <h3>Pending Requests</h3>
+
+                    <div class="card-icon icon-pending">
+                        &#8987;
+                    </div>
+
+                </div>
+
+                <h2>{{ pending_requests }}</h2>
+
+                <p class="card-caption">
+                    Awaiting administrator action
+                </p>
+
+            </div>
+
+
+            <!-- APPROVED REQUESTS -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <h3>Approved Requests</h3>
+
+                    <div class="card-icon icon-approved">
+                        &#10003;
+                    </div>
+
+                </div>
+
+                <h2>{{ approved_requests }}</h2>
+
+                <p class="card-caption">
+                    Successfully approved applications
+                </p>
+
+            </div>
+
+
+            <!-- REJECTED REQUESTS -->
+
+            <div class="card">
+
+                <div class="card-top">
+
+                    <h3>Rejected Requests</h3>
+
+                    <div class="card-icon icon-rejected">
+                        &#10005;
+                    </div>
+
+                </div>
+
+                <h2>{{ rejected_requests }}</h2>
+
+                <p class="card-caption">
+                    Applications not approved
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ================= LEAVE BALANCE SECTION ================= -->
+
+        <div class="balance-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>My Leave Balance</h2>
+
+                    <p>
+                        Your leave allocation and available days for {{ current_year }}
+                    </p>
+
+                    <div class="heading-line"></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="balance-grid">
+
+                {% for balance in leave_balances %}
+
+                <div class="balance-card">
+
+                    <h3>
+                        {{ balance.lv_type }}
+                    </h3>
+
+                    <div class="available-number">
+                        {{ balance.total_lvs - balance.used_lvs }}
+                    </div>
+
+                    <p class="available-label">
+                        Available Leave Days
+                    </p>
+
+                    <div class="balance-details">
+
+                        <div>
+
+                            <p class="balance-detail-label">
+                                Total Allocated
+                            </p>
+
+                            <p class="balance-detail-value">
+                                {{ balance.total_lvs }}
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <p class="balance-detail-label">
+                                Used Leaves
+                            </p>
+
+                            <p class="balance-detail-value">
+                                {{ balance.used_lvs }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="balance-empty">
+                    No leave balance records found for {{ current_year }}.
+                    Please contact the administrator.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= LEAVE REQUEST HISTORY ================= -->
+
+        <div class="section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>My Leave Requests</h2>
+
+                    <p>
+                        Review the history and status of your leave applications.
+                    </p>
+
+                    <div class="heading-line"></div>
+
+                </div>
+
+                <a href="/apply_leave" class="apply-btn">
+                    + New Request
+                </a>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Request ID</th>
+                            <th>Leave Type</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for leave in leave_requests %}
+
+                        <tr>
+
+                            <td>
+                                #{{ leave.lv_id }}
+                            </td>
+
+                            <td>
+                                {{ leave.lv_type }}
+                            </td>
+
+                            <td>
+                                {{ leave.start_date }}
+                            </td>
+
+                            <td>
+                                {{ leave.end_date }}
+                            </td>
+
+                            <td>
+                                {{ leave.reason }}
+                            </td>
+
+                            <td>
+
+                                {% if leave.status == "Approved" %}
+
+                                    <span class="status status-approved">
+                                        Approved
+                                    </span>
+
+                                {% elif leave.status == "Rejected" %}
+
+                                    <span class="status status-rejected">
+                                        Rejected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-pending">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                <div class="empty-state">
+
+                                    <span class="empty-icon">
+                                        &#128203;
+                                    </span>
+
+                                    <strong>
+                                        No Leave Requests Yet
+                                    </strong>
+
+                                    <br>
+
+                                    You have not submitted any leave applications.
+                                    Use the Apply for Leave button to get started.
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= INFORMATION BANNER ================= -->
+
+        <div class="info-banner">
+
+            <div class="info-icon">
+                !
+            </div>
+
+            <div>
+
+                <h3>Leave Management Information</h3>
+
+                <p>
+                    Leave requests are subject to administrator approval.
+                    Please review your available leave balance before
+                    submitting an application. Weekends and registered
+                    holidays are excluded from working-day calculations.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+                &copy; 2026 Employee Leave Management System.
+                Designed for <span>Smarter Workforce Management.</span>
+            </p>
+
+        </footer>
+
+
+    </div>
+
+</body>
+
+</html>

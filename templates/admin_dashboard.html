@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Employee Leave Management</title>
+    <style>
+        :root {
+            --navy: #141414;
+            --navy-light: #2a2a2a;
+            --blue: #d71920;
+            --blue-soft: #fdecec;
+            --page: #f7f5f5;
+            --text: #2b2b2b;
+            --muted: #6b6b6b;
+            --border: #e8e3e3;
+            --white: #ffffff;
+            --green: #16845b;
+            --red: #d74747;
+            --shadow: 0 8px 24px rgba(20, 20, 20, .07);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--page);
+        }
+        a { color: inherit; }
+        .layout { min-height: 100vh; }
+
+        /* Fixed sidebar: keeps the dashboard beside it, never below it */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            width: 258px;
+            height: 100vh;
+            padding: 24px 16px 18px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            color: #ffffff;
+            background: var(--navy);
+            scrollbar-width: thin;
+            scrollbar-color: #6b6b6b var(--navy);
+            transition: transform .32s ease;
+        }
+        .sidebar::-webkit-scrollbar { width: 6px; }
+        .sidebar::-webkit-scrollbar-track { background: var(--navy); }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #6b6b6b;
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
+        .sidebar-backdrop { display: none; }
+
+
+        /* CSS-only sidebar toggle */
+        #sidebar-toggle { position: absolute; opacity: 0; pointer-events: none; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 3px 10px 28px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ef3b42, #a80f15);
+            box-shadow: 0 5px 15px rgba(215,25,32,.35);
+        }
+        .brand strong { display: block; font-size: 14px; letter-spacing: .2px; }
+        .brand small { display: block; margin-top: 4px; color: #b0b0b0; font-size: 11px; }
+        .menu-label {
+            margin: 25px 12px 10px;
+            color: #909090;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 5px 0;
+            padding: 12px 13px;
+            color: #d6d6d6;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: background .22s ease, color .22s ease, transform .22s ease, padding .22s ease;
+        }
+        .nav-link .nav-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 22px;
+            font-size: 17px;
+        }
+        .nav-link:hover {
+            color: white;
+            background: rgba(255,255,255,.10);
+            transform: translateX(5px);
+        }
+        .nav-link.active {
+            color: white;
+            background: linear-gradient(90deg, rgba(215,25,32,.35), rgba(215,25,32,.12));
+            box-shadow: inset 3px 0 #ff4d55;
+        }
+        .sidebar-bottom {
+            position: sticky;
+            bottom: 0;
+            margin-top: auto;
+            padding-top: 15px;
+            background: var(--navy);
+            border-top: 1px solid rgba(255,255,255,.12);
+        }
+        .logout-link { color: #ffb6b6; }
+        .logout-link:hover { color: white; background: rgba(215,71,71,.18); }
+
+        .main {
+            width: calc(100% - 258px);
+            min-height: 100vh;
+            margin-left: 258px;
+            transition: width .32s ease, margin-left .32s ease;
+        }
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 76px;
+            padding: 14px 34px;
+            background: rgba(255,255,255,.92);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+        }
+        .topbar-left { display: flex; align-items: center; gap: 15px; }
+        .menu-toggle {
+            display: inline-grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            color: var(--navy);
+            background: white;
+            cursor: pointer;
+            font-size: 20px;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+        }
+        .menu-toggle:hover { color: white; background: var(--blue); transform: scale(1.04); }
+        .page-title { margin: 0; color: var(--navy); font-size: 17px; font-weight: 750; }
+        .page-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+        .admin-chip {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .admin-avatar {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            color: white;
+            background: var(--navy-light);
+        }
+        .content { max-width: 1500px; margin: 0 auto; padding: 30px 34px 48px; }
+        .welcome {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 23px;
+            animation: fade-up .55s ease both;
+        }
+        .welcome h2 { margin: 0; color: var(--navy); font-size: 25px; }
+        .welcome p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+        .quick-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 14px;
+            color: white;
+            background: var(--navy-light);
+            border: 1px solid transparent;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(20,20,20,.10);
+            transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+        }
+        .action-btn.primary { background: var(--blue); }
+        .action-btn:hover {
+            color: white;
+            background: #a80f15;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 17px rgba(168,15,21,.22);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+        .card {
+            position: relative;
+            overflow: hidden;
+            min-height: 137px;
+            padding: 21px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            animation: fade-up .55s ease both;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+        .card:nth-child(2) { animation-delay: .06s; }
+        .card:nth-child(3) { animation-delay: .12s; }
+        .card:nth-child(4) { animation-delay: .18s; }
+        .card::after {
+            position: absolute;
+            top: -27px;
+            right: -23px;
+            width: 90px;
+            height: 90px;
+            content: "";
+            border-radius: 50%;
+            background: var(--blue-soft);
+            opacity: .8;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #f3c4c6;
+            box-shadow: 0 14px 28px rgba(20,20,20,.12);
+        }
+        .card-label { position: relative; z-index: 1; margin: 0; color: var(--muted); font-size: 12px; font-weight: 650; }
+        .card-value { position: relative; z-index: 1; margin: 13px 0 0; color: var(--navy); font-size: 31px; font-weight: 800; }
+        .card-icon { position: absolute; top: 20px; right: 20px; z-index: 1; font-size: 21px; }
+
+        .section {
+            margin-top: 22px;
+            padding: 22px;
+            overflow: hidden;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            animation: fade-up .6s ease both;
+        }
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+        .section h3 { margin: 0; color: var(--navy); font-size: 16px; }
+        .section-note { color: var(--muted); font-size: 11px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; font-size: 12px; }
+        th {
+            padding: 13px 12px;
+            color: #666666;
+            background: #faf7f7;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            white-space: nowrap;
+            font-size: 10px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+        th:first-child { border-radius: 8px 0 0 0; }
+        th:last-child { border-radius: 0 8px 0 0; }
+        td { padding: 13px 12px; border-bottom: 1px solid #f0ecec; vertical-align: middle; }
+        tbody tr { transition: background .18s ease; }
+        tbody tr:hover { background: #fdf5f5; }
+        tbody tr:last-child td { border-bottom: 0; }
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .status-approved { color: #13734f; background: #e6f6ef; }
+        .status-pending { color: #96630b; background: #fff4d9; }
+        .status-rejected, .status-unauthorized { color: #b52f39; background: #ffeaec; }
+        .status-neutral { color: #666666; background: #f0eeee; }
+        .table-action {
+            display: inline-block;
+            margin: 2px;
+            padding: 7px 10px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 750;
+            transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+        }
+        .table-action:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 4px 9px rgba(0,0,0,.13); }
+        .approve { background: var(--green); }
+        .reject { background: var(--red); }
+        .empty-cell { padding: 25px; color: var(--muted); text-align: center; }
+        .footer { padding: 23px 10px 0; color: #9e9e9e; text-align: center; font-size: 11px; }
+
+        /* Sidebar slides away on checkbox toggle; no JavaScript required. */
+        #sidebar-toggle:checked ~ .layout .sidebar { transform: translateX(-100%); }
+        #sidebar-toggle:checked ~ .layout .main {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        /* Dashboard notification messages */
+
+        .dashboard-message {
+            padding: 15px 18px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+            border-left: 4px solid;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .dashboard-success {
+            background: #edf8f1;
+            color: #176b3a;
+            border-color: #269b59;
+        }
+
+        .dashboard-error {
+            background: #fff0f1;
+            color: #a51e2b;
+            border-color: #c62838;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(13px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1100px) {
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .content { padding-right: 24px; padding-left: 24px; }
+            .topbar { padding-right: 24px; padding-left: 24px; }
+        }
+        @media (max-width: 760px) {
+            .sidebar { transform: translateX(-100%); }
+            .main {
+                width: 100%;
+                margin-left: 0;
+            }
+            #sidebar-toggle:checked ~ .layout .sidebar { transform: translateX(0); }
+            #sidebar-toggle:checked ~ .layout .main {
+                width: 100%;
+                margin-left: 0;
+            }
+            .sidebar-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 15;
+                background: rgba(10,10,10,.42);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .3s ease;
+            }
+            #sidebar-toggle:checked ~ .layout .sidebar-backdrop { opacity: 1; pointer-events: auto; }
+            .topbar { min-height: 68px; padding: 12px 16px; }
+            .content { padding: 23px 15px 35px; }
+            .welcome { align-items: flex-start; flex-direction: column; }
+            .welcome h2 { font-size: 22px; }
+            .cards { gap: 12px; }
+            .card { min-height: 120px; padding: 16px; }
+            .card-value { font-size: 27px; }
+            .section { padding: 16px; }
+            .admin-chip span:last-child { display: none; }
+        }
+        @media (max-width: 430px) {
+            .cards { grid-template-columns: 1fr 1fr; }
+            .card { min-height: 112px; }
+            .card-label { max-width: 90px; line-height: 1.4; }
+            .quick-actions { width: 100%; }
+            .action-btn { flex: 1 1 145px; }
+            .page-title { font-size: 14px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="sidebar-toggle">
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">EL</div>
+                <div>
+                    <strong>Leave Management</strong>
+                    <small>ADMINISTRATION PANEL</small>
+                </div>
+            </div>
+
+            <div class="menu-label">Main menu</div>
+            <nav>
+                <a class="nav-link active" href="/dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+                <a class="nav-link" href="/add_emp"><span class="nav-icon">＋</span>Add Employee</a>
+                <a class="nav-link" href="/all_emp"><span class="nav-icon">♙</span>View Employees</a>
+                <a class="nav-link" href="/leave_balances"><span class="nav-icon">◷</span>Manage Leave Balances</a>
+                <a class="nav-link" href="/unauthorized_absence"><span class="nav-icon">▣</span>Record Unauthorized Absence</a>
+                <a class="nav-link" href="/manage_holidays">
+                    <span class="nav-icon">▣</span>
+                    Manage Holidays
+                </a>
+
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a class="nav-link logout-link" href="/logout"><span class="nav-icon">↪</span>Logout</a>
+            </div>
+        </aside>
+
+        <label class="sidebar-backdrop" for="sidebar-toggle" aria-label="Close navigation"></label>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <label class="menu-toggle" for="sidebar-toggle" aria-label="Toggle navigation">☰</label>
+                    <div>
+                        <h1 class="page-title">Admin Dashboard</h1>
+                        <p class="page-subtitle">Employee Leave Management System</p>
+                    </div>
+                </div>
+                <div class="admin-chip"><span class="admin-avatar">A</span><span>Administrator</span></div>
+            </header>
+
+            <div class="content">
+                <section class="welcome">
+                    <div>
+                        <h2>Welcome, Admin!</h2>
+                        {% set message = request.query_params.get("message", "") %}
+
+                        {% if message %}
+
+                            <div class="dashboard-message
+                                {% if message == 'Request approved' or message == 'Request rejected' %}
+                                    dashboard-success
+                                {% else %}
+                                    dashboard-error
+                                {% endif %}
+                            ">
+
+                                {% if message == "Request approved" %}
+                                    Leave request approved successfully and balance updated.
+
+                                {% elif message == "Request rejected" %}
+                                    Leave request rejected successfully. No leave balance was deducted.
+
+                                {% elif message == "Insufficient leave balance" %}
+                                    Approval failed: Employee has insufficient leave balance.
+
+                                {% elif message == "Leave balance not found" %}
+                                    Approval failed: Matching employee leave balance was not found.
+
+                                {% elif message == "Request already processed" %}
+                                    This leave request has already been processed.
+
+                                {% elif message == "Overlapping leave already approved" %}
+                                    Approval failed: Another leave request is already approved for overlapping dates.
+
+                                {% elif message == "Leave must be within one year" %}
+                                    Leave request must be within one calendar year.
+
+                                {% elif message == "Only current year leave requests can be approved" %}
+                                    Only current calendar year leave requests can be approved.
+
+                                {% elif message == "Request not found" %}
+                                    The selected leave request could not be found.
+
+                                {% else %}
+                                    {{ message }}
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+                        <p>Here's an overview of your employee leave activity.</p>
+                    </div>
+        
+                </section>
+
+                <section class="cards">
+                    <div class="card">
+                        <span class="card-icon">♙</span>
+                        <p class="card-label">Total Employees</p>
+                        <p class="card-value">{{ total_employees }}</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">◷</span>
+                        <p class="card-label">Pending Requests</p>
+                        <p class="card-value">{{ pending_requests }}</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">✓</span>
+                        <p class="card-label">Approved Requests</p>
+                        <p class="card-value">{{ approved_requests }}</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">✕</span>
+                        <p class="card-label">Rejected Requests</p>
+                        <p class="card-value">{{ rejected_requests }}</p>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-heading">
+                        <h3>Employee Leave Requests</h3>
+                        <span class="section-note">Review and process submitted requests</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Employee</th>
+                                    <th>Leave Type</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for leave, employee in leave_requests %}
+                                <tr>
+                                    <td>#{{ leave.lv_id }}</td>
+                                    <td>{{ employee.emp_id }} - {{ employee.name }}</td>
+                                    <td>{{ leave.lv_type }}</td>
+                                    <td>{{ leave.start_date }}</td>
+                                    <td>{{ leave.end_date }}</td>
+                                    <td>{{ leave.reason }}</td>
+                                    <td>
+                                        {% if leave.status == "Pending" %}
+                                            <span class="status status-pending">Pending</span>
+                                        {% elif leave.status == "Approved" %}
+                                            <span class="status status-approved">Approved</span>
+                                        {% else %}
+                                            <span class="status status-rejected">Rejected</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if leave.status == "Pending" %}
+                                            <form action="/leave_requests/{{ leave.lv_id }}/approve" method="POST" style="display:inline;">
+                                                <button class="table-action approve" type="submit">Approve</button>
+                                            </form>
+                                            <form action="/leave_requests/{{ leave.lv_id }}/reject" method="POST" style="display:inline;">
+                                                <button class="table-action reject" type="submit">Reject</button>
+                                            </form>
+                                        {% else %}
+                                            <span class="section-note">Processed</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr><td class="empty-cell" colspan="8">No leave requests found.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-heading">
+                        <h3>Unauthorized Absence History</h3>
+                        <span class="section-note">Recorded employee absences</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Attendance ID</th>
+                                    <th>Employee ID</th>
+                                    <th>Employee Name</th>
+                                    <th>Absence Date</th>
+                                    <th>Reason</th>
+                                    <th>Status</th>
+                                    <th>Leave Type Deducted</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for absence, employee in absence_records %}
+                                <tr>
+                                    <td>#{{ absence.att_id }}</td>
+                                    <td>{{ employee.emp_id }}</td>
+                                    <td>{{ employee.name }}</td>
+                                    <td>{{ absence.attendance_date }}</td>
+                                    <td>{{ absence.reason or "Not provided" }}</td>
+                                    <td><span class="status status-unauthorized">{{ absence.status }}</span></td>
+                                    <td>
+                                        {% if absence.deducted_leave_type %}
+                                            {{ absence.deducted_leave_type }}
+                                        {% else %}
+                                            <span class="status status-neutral">No balance available</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr><td class="empty-cell" colspan="7">No unauthorized absences recorded.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="footer">Employee Leave Management System · Admin Portal</div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

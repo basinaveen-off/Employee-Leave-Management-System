@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Record Unauthorized Absence - ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f4f6fa);
+            color: #243447;
+            min-height: 100vh;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #243447, #344e69);
+            color: white;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px rgba(36, 52, 71, 0.15);
+
+            animation: slideDown 0.7s ease;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            background: rgba(198, 40, 56, 0.18);
+            border-radius: 50%;
+            right: -45px;
+            top: -90px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .header h2 span {
+            color: #ff737e;
+        }
+
+        .header h3 {
+            color: #e0e7ef;
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .header-accent {
+            width: 55px;
+            height: 4px;
+            background: #c62838;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back {
+            display: inline-block;
+            color: white;
+            background: #c62838;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 20px;
+            border-radius: 7px;
+
+            transition: all 0.3s ease;
+        }
+
+        .back:hover {
+            background: #e24453;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 14px rgba(198, 40, 56, 0.25);
+        }
+
+        /* ================= FORM SECTION ================= */
+
+        .section {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(36, 52, 71, 0.07);
+
+            animation: fadeUp 0.8s ease;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 9px 24px rgba(36, 52, 71, 0.11);
+        }
+
+        .section h3 {
+            color: #243447;
+            font-size: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 13px;
+            border-bottom: 2px solid #eef0f4;
+            position: relative;
+        }
+
+        .section h3::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 55px;
+            height: 2px;
+            background: #c62838;
+        }
+
+        .description {
+            color: #788696;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        /* ================= STATUS MESSAGES ================= */
+
+        .success-message,
+        .error-message,
+        .warning-message {
+            padding: 14px 17px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.7;
+
+            animation: fadeUp 0.4s ease;
+        }
+
+        .success-message {
+            background: #edf8f1;
+            color: #176b3a;
+            border-left: 4px solid #269b59;
+        }
+
+        .error-message {
+            background: #fff0f1;
+            color: #a51e2b;
+            border-left: 4px solid #c62838;
+        }
+
+        .warning-message {
+            background: #fff8e6;
+            color: #805b08;
+            border-left: 4px solid #e5a000;
+        }
+
+        /* ================= FORM ================= */
+
+        form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        label {
+            display: block;
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+
+            transition: color 0.3s ease;
+        }
+
+        select,
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            background: #f9fafc;
+            color: #34495e;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        select:hover,
+        input[type="date"]:hover,
+        textarea:hover {
+            border-color: #c62838;
+        }
+
+        select:focus,
+        input[type="date"]:focus,
+        textarea:focus {
+            border-color: #c62838;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(198, 40, 56, 0.10);
+            transform: translateY(-1px);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        textarea::placeholder {
+            color: #a0aab5;
+            font-size: 13px;
+        }
+
+        /* ================= FORM NOTE ================= */
+
+        .form-note {
+            background: #fff3f4;
+            border-left: 3px solid #c62838;
+            padding: 13px 15px;
+            border-radius: 5px;
+            color: #76515a;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 5px;
+        }
+
+        /* ================= SUBMIT BUTTON ================= */
+
+        button {
+            width: 100%;
+            margin-top: 12px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #a51e2b, #801b26);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(198, 40, 56, 0.25);
+        }
+
+        button:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #e8a0a7;
+            outline-offset: 3px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            padding: 22px 10px;
+            margin-top: 25px;
+            border-top: 1px solid #dce2e9;
+            color: #8290a0;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #c62838;
+            font-weight: 600;
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 13px;
+            }
+
+            .header {
+                padding: 25px 20px;
+            }
+
+            .header h2 {
+                font-size: 21px;
+            }
+
+            .header h3 {
+                font-size: 15px;
+            }
+
+            .section {
+                padding: 24px 18px;
+            }
+
+            .section h3 {
+                font-size: 18px;
+            }
+
+            button {
+                padding: 13px;
+            }
+        }
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+
+        <div class="header-content">
+
+            <h2>
+                Employee Leave <span>Management System</span>
+            </h2>
+
+            <div class="header-accent"></div>
+
+            <h3>
+                Record Unauthorized Absence
+            </h3>
+
+            <a href="/dashboard" class="back">
+                &#8592; Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FORM SECTION ================= -->
+
+    <div class="section">
+
+        <h3>Record Employee Absence</h3>
+
+        <p class="description">
+            Enter the employee's absence details below.
+            The system will check the absence date and
+            deduct one leave day when an eligible leave
+            balance is available.
+        </p>
+
+
+        <!-- ================= STATUS MESSAGES ================= -->
+
+        {% set message = request.query_params.get("message", "") %}
+
+        {% if message == "Absence recorded and leave deducted" %}
+
+            <p class="success-message">
+                Success! Unauthorized absence recorded and one leave day deducted.
+            </p>
+
+        {% elif message == "Absence recorded but no leave balance available" %}
+
+            <p class="warning-message">
+                Absence recorded, but the employee has no available leave balance.
+                No leave was deducted.
+            </p>
+
+        {% elif message == "Employee not found" %}
+
+            <p class="error-message">
+                Error: Employee not found.
+            </p>
+
+        {% elif message == "Future date not allowed" %}
+
+            <p class="error-message">
+                Error: Future absence dates are not allowed.
+            </p>
+
+        {% elif message == "Absence already recorded" %}
+
+            <p class="error-message">
+                Error: Absence has already been recorded for this employee on this date.
+            </p>
+
+        {% elif message == "Employee has approved leave" %}
+
+            <p class="error-message">
+                Error: This employee already has approved leave for the selected date.
+            </p>
+
+        {% endif %}
+
+
+        <!-- ================= ABSENCE FORM ================= -->
+
+        <form action="/unauthorized_absence" method="POST">
+
+
+            <div class="form-group">
+
+                <label for="emp_id">
+                    Select Employee
+                </label>
+
+                <select name="emp_id" id="emp_id" required>
+
+                    <option value="">
+                        Select Employee
+                    </option>
+
+                    {% for employee in employees %}
+
+                        <option value="{{ employee.emp_id }}">
+                            {{ employee.name }} (ID: {{ employee.emp_id }})
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="attendance_date">
+                    Absence Date
+                </label>
+
+                <input
+                    type="date"
+                    id="attendance_date"
+                    name="attendance_date"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="reason">
+                    Reason (Optional)
+                </label>
+
+                <textarea
+                    id="reason"
+                    name="reason"
+                    placeholder="Enter reason if known"
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="lv_type">
+                    Leave Type to Deduct
+                </label>
+
+                <select name="lv_type" id="lv_type" required>
+
+                    <option value="">
+                        Select Leave Type
+                    </option>
+
+                    <option value="Casual Leave">
+                        Casual Leave
+                    </option>
+
+                    <option value="Sick Leave">
+                        Sick Leave
+                    </option>
+
+                    <option value="Earned Leave">
+                        Earned Leave
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-note">
+                <strong>Note:</strong> Unauthorized absence is recorded
+                against the selected employee. One day will be deducted
+                from the selected leave type only when sufficient balance
+                is available.
+            </div>
+
+
+            <button type="submit">
+                Record Absence and Deduct Leave &#8594;
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Employee Leave Management System.
+            Designed for <span>Smarter Workforce Management.</span>
+        </p>
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>

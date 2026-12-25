@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Leave Management System | ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6fa;
+            color: #243447;
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background-color: #243447;
+            color: white;
+            padding: 17px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background-color: #c62838;
+            color: white;
+            width: 43px;
+            height: 43px;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(198,40,56,0.3);
+        }
+
+        .logo h2 {
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #ff6b75;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #e1e7ee;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ff6b75;
+        }
+
+
+        /* ================= HERO SECTION ================= */
+
+        .hero {
+            min-height: 570px;
+            padding: 70px 7%;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 65px;
+
+            background: linear-gradient(
+                120deg,
+                #243447,
+                #30465f,
+                #243447
+            );
+
+            background-size: 200% 200%;
+            animation: backgroundMove 12s ease infinite;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(198,40,56,0.12);
+            border-radius: 50%;
+            top: -140px;
+            left: -90px;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            bottom: -150px;
+            right: 25%;
+            animation: float 9s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: slideLeft 0.9s ease;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 9px 16px;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(255,255,255,0.08);
+            color: #ff9aa1;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 43px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #ff626f;
+        }
+
+        .hero-content p {
+            color: #d6e0eb;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #c62838;
+            color: white;
+            padding: 13px 27px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .hero-button:hover {
+            background-color: #e24453;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(198,40,56,0.3);
+        }
+
+
+        /* ================= LOGIN CARD ================= */
+
+        .login-container {
+            position: relative;
+            z-index: 2;
+            background-color: white;
+            padding: 36px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            justify-self: end;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+
+            animation: slideRight 1s ease;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .login-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #243447;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .login-container .login-subtitle {
+            text-align: center;
+            color: #8290a0;
+            font-size: 13px;
+            margin-bottom: 27px;
+        }
+
+        .login-line {
+            width: 50px;
+            height: 3px;
+            background-color: #c62838;
+            margin: 0 auto 25px;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6dce5;
+            border-radius: 7px;
+            background-color: #f9fafc;
+            font-size: 14px;
+            margin-bottom: 19px;
+            outline: none;
+
+            transition: all 0.3s ease;
+        }
+
+        input:hover {
+            border-color: #c62838;
+        }
+
+        input:focus {
+            border-color: #c62838;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(198,40,56,0.10);
+        }
+
+        .error-message {
+            color: #c62838;
+            background-color: #fff0f1;
+            border-left: 3px solid #c62838;
+            padding: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            border-radius: 4px;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(135deg, #a51e2b, #801b26);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 17px rgba(198,40,56,0.25);
+        }
+
+        .login-button:active {
+            transform: scale(0.98);
+        }
+
+        .login-note {
+            color: #8994a3;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+
+        /* ================= FEATURES SECTION ================= */
+
+        .features {
+            padding: 75px 7%;
+            text-align: center;
+            background-color: #f4f6fa;
+        }
+
+        .section-heading {
+            font-size: 30px;
+            color: #243447;
+            margin-bottom: 12px;
+        }
+
+        .section-heading span {
+            color: #c62838;
+        }
+
+        .section-description {
+            color: #788696;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 680px;
+            margin: 0 auto 45px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 28px 20px;
+            border-radius: 11px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border-bottom: 3px solid transparent;
+
+            transition: all 0.35s ease;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        .feature-card:nth-child(3) {
+            animation-delay: 0.24s;
+        }
+
+        .feature-card:nth-child(4) {
+            animation-delay: 0.36s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-9px);
+            border-bottom-color: #c62838;
+            box-shadow: 0 12px 25px rgba(36,52,71,0.12);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #c62838;
+            background-color: #fff0f1;
+            font-size: 25px;
+            font-weight: bold;
+
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background-color: #c62838;
+            color: white;
+            transform: rotate(-5deg) scale(1.08);
+        }
+
+        .feature-card h3 {
+            color: #243447;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #788696;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* ================= ABOUT SECTION ================= */
+
+        .about {
+            padding: 65px 7%;
+            background-color: white;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about h2 {
+            font-size: 29px;
+            color: #243447;
+            margin-bottom: 20px;
+        }
+
+        .about h2 span {
+            color: #c62838;
+        }
+
+        .about p {
+            color: #697889;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+
+        /* ================= QUOTE SECTION ================= */
+
+        .quote-section {
+            background: linear-gradient(120deg, #243447, #344e69);
+            padding: 55px 7%;
+            text-align: center;
+        }
+
+        .quote-mark {
+            color: #ff626f;
+            font-size: 55px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .quote-section blockquote {
+            color: white;
+            font-size: 23px;
+            font-style: italic;
+            line-height: 1.7;
+            max-width: 850px;
+            margin: 15px auto;
+        }
+
+        .quote-section p {
+            color: #ff929a;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background-color: #192737;
+            color: #d5dce5;
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #ff626f;
+        }
+
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(25px);
+            }
+        }
+
+        @keyframes backgroundMove {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 950px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .login-container {
+                justify-self: center;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 15px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo h2 {
+                font-size: 18px;
+            }
+
+            nav {
+                gap: 20px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .login-container {
+                padding: 27px 22px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                font-size: 25px;
+            }
+
+            .quote-section blockquote {
+                font-size: 18px;
+            }
+
+            footer {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                E
+            </div>
+
+            <h2>ELMS <span>PORTAL</span></h2>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#">Home</a>
+
+            <a href="#about">About Us</a>
+
+            <a href="#features">Features</a>
+
+            <a href="#login">Login</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="welcome-tag">
+                EMPLOYEE LEAVE MANAGEMENT SYSTEM
+            </div>
+
+            <h1>
+                Simplifying Leave Management,
+                <span>Empowering Organisations.</span>
+            </h1>
+
+            <p>
+                Welcome to the Employee Leave Management System.
+                A centralised platform designed to simplify leave
+                applications, manage employee leave balances, and
+                streamline the leave approval process.
+
+                Create a more organised, transparent, and efficient
+                workplace through smarter leave management.
+            </p>
+
+            <a href="#about" class="hero-button">
+                Discover ELMS &rarr;
+            </a>
+
+        </div>
+
+
+
+        <!-- ================= LOGIN FORM ================= -->
+
+        <div class="login-container" id="login">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="login-subtitle">
+                Sign in to access your ELMS account
+            </p>
+
+            <div class="login-line"></div>
+
+
+            <form action="/" method="POST">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="username"
+                    required
+                >
+
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                {% if error is defined and error %}
+
+                    <div class="error-message">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+
+                <button type="submit" class="login-button">
+                    Login to ELMS &rarr;
+                </button>
+
+
+                <p class="login-note">
+                    Secure access for authorised employees
+                    and administrators.
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FEATURES SECTION ================= -->
+
+    <section class="features" id="features">
+
+        <h2 class="section-heading">
+            Powerful Features for <span>Better Management</span>
+        </h2>
+
+        <p class="section-description">
+            ELMS brings essential leave management activities
+            together in one platform, helping organisations
+            reduce manual work and improve administrative efficiency.
+        </p>
+
+
+        <div class="feature-grid">
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ✓
+                </div>
+
+                <h3>Easy Leave Applications</h3>
+
+                <p>
+                    Employees can submit leave requests through
+                    a simple and convenient online platform.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ◷
+                </div>
+
+                <h3>Leave Balance Tracking</h3>
+
+                <p>
+                    View allocated, used, and available leave
+                    balances for better leave planning.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ⇌
+                </div>
+
+                <h3>Efficient Approvals</h3>
+
+                <p>
+                    Administrators can review, approve, and
+                    reject employee leave applications efficiently.
+                </p>
+
+            </div>
+
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    ▣
+                </div>
+
+                <h3>Holiday Management</h3>
+
+                <p>
+                    Maintain public and company holiday records
+                    and support accurate working-day calculations.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT SECTION ================= -->
+
+    <section class="about" id="about">
+
+        <div class="about-content">
+
+            <h2>
+                About <span>Our Application</span>
+            </h2>
+
+            <p>
+                Managing employee leave manually can involve
+                extensive paperwork, repeated communication,
+                and difficulty tracking leave balances.
+            </p>
+
+            <p>
+                The Employee Leave Management System provides
+                a centralised solution for handling employee
+                leave requests and administrative responsibilities.
+                It helps organisations maintain organised records,
+                improve visibility into leave balances, and make
+                the approval process more straightforward.
+            </p>
+
+            <p>
+                By bringing employees and administrators onto
+                a common platform, ELMS supports better
+                coordination, transparency, and efficient
+                workforce management.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= QUOTE SECTION ================= -->
+
+    <section class="quote-section">
+
+        <div class="quote-mark">
+            "
+        </div>
+
+        <blockquote>
+            Great organisations are built on organised
+            people, transparent processes, and effective
+            management of time.
+        </blockquote>
+
+        <p>
+            &mdash; Employee Leave Management System
+        </p>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Employee Leave Management System.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Designed for <span>Smarter Workforce Management</span>
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

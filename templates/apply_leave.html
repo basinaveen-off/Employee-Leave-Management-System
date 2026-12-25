@@ -1,0 +1,962 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply for Leave - ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #243447;
+            --navy-light: #344e69;
+            --red: #c62838;
+            --red-dark: #a51e2b;
+            --background: #f3f6fa;
+            --text: #34495e;
+            --muted: #8390a0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ================= NAVIGATION BAR ================= */
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+            position: relative;
+            z-index: 5;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 9px;
+            background: var(--red);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 21px;
+            box-shadow: 0 4px 12px rgba(198, 40, 56, 0.3);
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #ff737e;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav-label {
+            color: #d5dfe9;
+            font-size: 13px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 10px 17px;
+            background: var(--red);
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #e24453;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(198, 40, 56, 0.25);
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 32px 5%;
+        }
+
+        /* ================= PAGE INTRODUCTION ================= */
+
+        .welcome-section {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #243447, #344e69);
+            color: white;
+            padding: 32px 38px;
+            border-radius: 13px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 20px rgba(36, 52, 71, 0.14);
+
+            animation: slideDown 0.7s ease;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            background: rgba(198, 40, 56, 0.16);
+            border-radius: 50%;
+            right: -45px;
+            top: -105px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ff9aa1;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section h1 {
+            font-size: 28px;
+            margin-bottom: 11px;
+        }
+
+        .welcome-section h1 span {
+            color: #ff737e;
+        }
+
+        .welcome-section p {
+            color: #d5dfe9;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        /* ================= SECTION HEADING ================= */
+
+        .section-heading {
+            margin-bottom: 19px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 21px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .heading-line {
+            width: 48px;
+            height: 3px;
+            background: var(--red);
+            margin-top: 11px;
+            border-radius: 5px;
+        }
+
+        /* ================= LEAVE BALANCE CARDS ================= */
+
+        .balance-section {
+            margin-bottom: 30px;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .balance-card {
+            background: white;
+            padding: 21px;
+            border-radius: 10px;
+            border-left: 4px solid var(--red);
+            box-shadow: 0 3px 13px rgba(36, 52, 71, 0.06);
+
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .balance-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 21px rgba(36, 52, 71, 0.11);
+        }
+
+        .balance-card h3 {
+            color: var(--navy);
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .balance-available {
+            color: var(--red);
+            font-size: 29px;
+            font-weight: bold;
+        }
+
+        .balance-caption {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+            margin-bottom: 16px;
+        }
+
+        .balance-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid #edf0f4;
+            padding-top: 13px;
+        }
+
+        .balance-info p {
+            font-size: 11px;
+            color: #8290a0;
+            margin-bottom: 5px;
+        }
+
+        .balance-info strong {
+            color: var(--navy);
+            font-size: 15px;
+        }
+
+        .balance-empty {
+            background: white;
+            padding: 24px;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            grid-column: 1 / -1;
+        }
+
+        /* ================= APPLICATION FORM ================= */
+
+        .form-section {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(36, 52, 71, 0.07);
+
+            animation: fadeUp 0.9s ease;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-section:hover {
+            box-shadow: 0 9px 24px rgba(36, 52, 71, 0.10);
+        }
+
+        .form-description {
+            color: #788696;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        /* ================= ERROR MESSAGE ================= */
+
+        .error {
+            color: #a51e2b;
+            background: #fff0f1;
+            border-left: 4px solid var(--red);
+            padding: 14px 17px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.6;
+
+            animation: fadeUp 0.4s ease;
+        }
+
+        /* ================= FORM GRID ================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            transition: color 0.3s ease;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            background: #f9fafc;
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: var(--red);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--red);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(198, 40, 56, 0.10);
+            transform: translateY(-1px);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #a0aab5;
+            font-size: 13px;
+        }
+
+        .field-hint {
+            color: #8b96a4;
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        /* ================= FORM ACTION BUTTONS ================= */
+
+        .form-actions {
+            display: flex;
+            gap: 13px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #e24453, #a51e2b);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 17px rgba(198, 40, 56, 0.25);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        .cancel-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 22px;
+            background: #edf0f4;
+            color: var(--navy);
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn:hover {
+            background: #dce3ec;
+            transform: translateY(-2px);
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #e8a0a7;
+            outline-offset: 3px;
+        }
+
+        /* ================= INFORMATION PANEL ================= */
+
+        .info-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: #fff0f1;
+            padding: 19px 22px;
+            border-left: 4px solid var(--red);
+            border-radius: 9px;
+            margin-top: 25px;
+        }
+
+        .info-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: var(--red);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        .info-content h3 {
+            color: var(--navy);
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .info-content p {
+            color: #78656a;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: var(--navy);
+            color: #d5dfe9;
+            text-align: center;
+            padding: 21px;
+            margin-top: 30px;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #ff737e;
+            font-weight: 600;
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(20px);
+            }
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 850px) {
+            .balance-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 14px 5%;
+                flex-wrap: wrap;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .container {
+                padding: 22px 15px;
+            }
+
+            .welcome-section {
+                padding: 25px 21px;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+
+            .balance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .submit-btn,
+            .cancel-btn {
+                width: 100%;
+                min-width: 0;
+            }
+
+        }
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <div class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                E
+            </div>
+
+            <h2>
+                ELMS <span>PORTAL</span>
+            </h2>
+
+        </div>
+
+        <div class="nav-right">
+
+            <span class="nav-label">
+                Employee Workspace
+            </span>
+
+            <a href="/employee_dashboard" class="back-btn">
+                &#8592; Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- ================= WELCOME SECTION ================= -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <div class="welcome-tag">
+                    EMPLOYEE SELF-SERVICE PORTAL
+                </div>
+
+                <h1>
+                    Apply for <span>Leave</span>
+                </h1>
+
+                <p>
+                    Hello, {{ employee.name }}! Complete the form below
+                    to submit your leave application. You can review
+                    your available leave balance before applying and
+                    track your request status from your dashboard.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LEAVE BALANCE OVERVIEW ================= -->
+
+        <div class="balance-section">
+
+            <div class="section-heading">
+
+                <h2>My Available Leave Balance</h2>
+
+                <p>
+                    Review your leave allocation before submitting a request.
+                </p>
+
+                <div class="heading-line"></div>
+
+            </div>
+
+
+            <div class="balance-grid">
+
+                {% for balance in leave_balances %}
+
+                <div class="balance-card">
+
+                    <h3>{{ balance.lv_type }}</h3>
+
+                    <div class="balance-available">
+                        {{ balance.total_lvs - balance.used_lvs }}
+                    </div>
+
+                    <p class="balance-caption">
+                        Available Leave Days
+                    </p>
+
+                    <div class="balance-info">
+
+                        <div>
+                            <p>Total Allocated</p>
+                            <strong>{{ balance.total_lvs }}</strong>
+                        </div>
+
+                        <div>
+                            <p>Already Used</p>
+                            <strong>{{ balance.used_lvs }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="balance-empty">
+                    No leave balance records found.
+                    Please contact your administrator before applying for leave.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= LEAVE APPLICATION FORM ================= -->
+
+        <div class="form-section">
+
+            <div class="section-heading">
+
+                <h2>Leave Application Form</h2>
+
+                <p>
+                    Enter the required information to submit your request.
+                    Fields marked with <span class="required">*</span> are mandatory.
+                </p>
+
+                <div class="heading-line"></div>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error is defined and error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+
+            <!-- APPLICATION FORM -->
+
+            <form method="POST" action="/apply_leave">
+
+                <div class="form-grid">
+
+
+                    <!-- LEAVE TYPE -->
+
+                    <div class="form-group">
+
+                        <label for="lv_type">
+                            Leave Type <span class="required">*</span>
+                        </label>
+
+                        <select name="lv_type" id="lv_type" required>
+
+                            <option value="">
+                                Select Leave Type
+                            </option>
+
+                            {% for balance in leave_balances %}
+
+                            <option value="{{ balance.lv_type }}">
+                                {{ balance.lv_type }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <p class="field-hint">
+                            Select the leave category you want to apply for.
+                        </p>
+
+                    </div>
+
+
+                    <!-- START DATE -->
+
+                    <div class="form-group">
+
+                        <label for="start_date">
+                            Start Date <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="start_date"
+                            name="start_date"
+                            required
+                        >
+
+                        <p class="field-hint">
+                            Select the first day of your requested leave.
+                        </p>
+
+                    </div>
+
+
+                    <!-- END DATE -->
+
+                    <div class="form-group">
+
+                        <label for="end_date">
+                            End Date <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="end_date"
+                            name="end_date"
+                            required
+                        >
+
+                        <p class="field-hint">
+                            Select the last day of your requested leave.
+                        </p>
+
+                    </div>
+
+
+                    <!-- REASON -->
+
+                    <div class="form-group full-width">
+
+                        <label for="reason">
+                            Reason for Leave <span class="required">*</span>
+                        </label>
+
+                        <textarea
+                            name="reason"
+                            id="reason"
+                            rows="4"
+                            maxlength="255"
+                            placeholder="Please provide a brief reason for your leave application..."
+                            required
+                        ></textarea>
+
+                        <p class="field-hint">
+                            Provide a clear explanation to help the administrator
+                            review your application.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions">
+
+                    <button type="submit" class="submit-btn">
+                        Submit Leave Request &#8594;
+                    </button>
+
+                    <a href="/employee_dashboard" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- ================= LEAVE INFORMATION ================= -->
+
+            <div class="info-banner">
+
+                <div class="info-icon">
+                    !
+                </div>
+
+                <div class="info-content">
+
+                    <h3>Important Leave Information</h3>
+
+                    <p>
+                        Leave applications are subject to administrator approval.
+                        Saturdays, Sundays, and registered holidays are excluded
+                        from working-day calculations. Applications containing
+                        only weekends or registered holidays are not accepted.
+                        Please check your available balance before submitting.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+                &copy; 2026 Employee Leave Management System.
+                Designed for <span>Smarter Workforce Management.</span>
+            </p>
+
+        </footer>
+
+
+    </div>
+
+</body>
+
+</html>

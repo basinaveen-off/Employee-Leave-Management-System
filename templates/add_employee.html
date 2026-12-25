@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Employee - ELMS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #dce5ef);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            overflow: hidden;
+            background-color: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(36, 52, 71, 0.12);
+
+            animation: slideUp 0.7s ease;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        /* Red Decorative Top Border */
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #243447, #c62838, #e74c3c);
+        }
+
+        .container:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(36, 52, 71, 0.16);
+        }
+
+        /* Heading */
+        h2 {
+            text-align: center;
+            color: #243447;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 55px;
+            height: 3px;
+            background-color: #c62838;
+            margin: 12px auto 0;
+            border-radius: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #7b8794;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-top: 17px;
+            margin-bottom: 7px;
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        /* Input Fields */
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            background-color: #f9fafc;
+            font-size: 14px;
+            outline: none;
+
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        input:hover {
+            border-color: #c62838;
+        }
+
+        input:focus {
+            border-color: #c62838;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(198, 40, 56, 0.12);
+            transform: translateY(-1px);
+        }
+
+        label:has(+ input:focus) {
+            color: #c62838;
+        }
+
+        input::placeholder {
+            color: #a0aab5;
+            font-size: 13px;
+        }
+
+        /* Submit Button */
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 28px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: background 0.3s ease,
+                        transform 0.25s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #a51e2b, #801b26);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(198, 40, 56, 0.28);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: none;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #e8a0a7;
+            outline-offset: 3px;
+        }
+
+        /* Card Entrance Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        .back-button {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #243447;
+    background-color: white;
+    border: 1px solid #c62838;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+    .back-button:hover {
+        background-color: #c62838;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(198, 40, 56, 0.2);
+    }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Add Employee</h2>
+
+        <p class="subtitle">
+            Enter employee details to create a new account
+        </p>
+
+        <form action="/add_emp" method="POST">
+
+            <label for="name">Employee Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter employee name"
+                autocomplete="name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter email address"
+                autocomplete="email"
+                required
+            >
+
+            <label for="image">Employee Photo URL</label>
+            <input
+                type="url"
+                id="image"
+                name="image"
+                placeholder="Paste employee photo URL"
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create password"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="confirm_password">Confirm Password</label>
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                placeholder="Re-enter password"
+                autocomplete="new-password"
+                required
+            >
+
+            <button type="submit">
+                Create Employee
+            </button>
+
+        </form><br>
+            <a href="/dashboard" class="back-button">
+                &#8592; Back to Dashboard
+            </a>
+    </div>
+
+</body>
+</html>

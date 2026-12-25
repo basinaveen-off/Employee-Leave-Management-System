@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Directory - ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f4f6fa);
+            min-height: 100vh;
+            color: #243447;
+            padding: 35px 6%;
+        }
+
+        /* ================= PAGE HEADER ================= */
+
+        .page-header {
+            background: linear-gradient(120deg, #243447, #344e69);
+            color: white;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 18px rgba(36, 52, 71, 0.15);
+
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.7s ease;
+        }
+
+        .page-header::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(198, 40, 56, 0.18);
+            right: -35px;
+            top: -85px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .page-header h1 span {
+            color: #ff737e;
+        }
+
+        .page-header p {
+            color: #d5dfe9;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ================= TOP ACTIONS ================= */
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #243447;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #c62838;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 14px rgba(198, 40, 56, 0.2);
+        }
+
+        .employee-count {
+            background: white;
+            padding: 11px 18px;
+            border-left: 4px solid #c62838;
+            border-radius: 6px;
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* ================= EMPLOYEE GRID ================= */
+
+        .employee-container {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(260px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        /* ================= EMPLOYEE CARD ================= */
+
+        .employee-card {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 12px;
+            text-align: center;
+
+            box-shadow: 0 3px 12px rgba(36, 52, 71, 0.07);
+            border-bottom: 4px solid transparent;
+
+            position: relative;
+            overflow: hidden;
+
+            animation: fadeUp 0.7s ease both;
+
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease,
+                        border-color 0.35s ease;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-8px);
+            border-bottom-color: #c62838;
+            box-shadow: 0 12px 25px rgba(36, 52, 71, 0.14);
+        }
+
+        .employee-card:nth-child(2) {
+            animation-delay: 0.08s;
+        }
+
+        .employee-card:nth-child(3) {
+            animation-delay: 0.16s;
+        }
+
+        .employee-card:nth-child(4) {
+            animation-delay: 0.24s;
+        }
+
+        /* ================= EMPLOYEE PHOTO ================= */
+
+        .photo-wrapper {
+            display: inline-block;
+            padding: 5px;
+            border: 2px solid #c62838;
+            border-radius: 50%;
+            margin-bottom: 16px;
+
+            transition: transform 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .employee-card:hover .photo-wrapper {
+            transform: scale(1.06);
+            box-shadow: 0 5px 15px rgba(198, 40, 56, 0.18);
+        }
+
+        .employee-card img {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: #eef2f7;
+        }
+
+        /* ================= EMPLOYEE DETAILS ================= */
+
+        .employee-card h3 {
+            color: #243447;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .employee-info {
+            background: #f7f8fb;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .employee-card p {
+            color: #647386;
+            font-size: 13px;
+            margin: 7px 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .employee-card p strong {
+            color: #34495e;
+        }
+
+        /* ================= CARD BUTTONS ================= */
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .edit-btn {
+            display: block;
+            padding: 11px;
+            background: #243447;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            background: #3b526d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(36, 52, 71, 0.2);
+        }
+
+        .delete-form {
+            width: 100%;
+        }
+
+        .delete-btn {
+            width: 100%;
+            padding: 11px;
+            background: #c62838;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #a51e2b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(198, 40, 56, 0.22);
+        }
+
+        .delete-btn:active,
+        .edit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ================= EMPTY STATE ================= */
+
+        .empty-state {
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(36, 52, 71, 0.07);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state h2 {
+            color: #243447;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #788696;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #8290a0;
+            font-size: 12px;
+            border-top: 1px solid #dce2e9;
+        }
+
+        footer span {
+            color: #c62838;
+            font-weight: 600;
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                padding: 25px 20px;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+
+            .top-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .back-btn,
+            .employee-count {
+                text-align: center;
+            }
+
+            .employee-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <div class="page-header">
+
+        <div class="header-content">
+
+            <h1>
+                Employee <span>Directory</span>
+            </h1>
+
+            <p>
+                Manage employee information, view profiles,
+                and maintain organised employee records
+                through the ELMS administration portal.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOP ACTIONS ================= -->
+
+    <div class="top-actions">
+
+        <a href="/dashboard" class="back-btn">
+            &#8592; Back to Dashboard
+        </a>
+
+        <div class="employee-count">
+            Total Employees: {{ employees|length }}
+        </div>
+
+    </div>
+
+
+    <!-- ================= EMPLOYEE CARDS ================= -->
+
+    <div class="employee-container">
+
+        {% for employee in employees %}
+
+        <div class="employee-card">
+
+            <div class="photo-wrapper">
+
+                {% if employee.image %}
+
+                    <img
+                        src="{{ employee.image }}"
+                        alt="{{ employee.name }}'s Photo"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="https://placehold.co/110x110?text=No+Photo"
+                        alt="No Employee Photo"
+                    >
+
+                {% endif %}
+
+            </div>
+
+
+            <h3>{{ employee.name }}</h3>
+
+
+            <div class="employee-info">
+
+                <p>
+                    <strong>Employee ID:</strong>
+                    {{ employee.emp_id }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ employee.email }}
+                </p>
+
+            </div>
+
+
+            <div class="button-group">
+
+                <a
+                    href="/edit_emp/{{ employee.emp_id }}"
+                    class="edit-btn"
+                >
+                    Edit Employee
+                </a>
+
+
+                <form
+                    method="POST"
+                    action="/delete-employee/{{ employee.emp_id }}"
+                    class="delete-form"
+                >
+
+                    <button type="submit" class="delete-btn">
+                        Delete Employee
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+
+            <h2>No Employees Found</h2>
+
+            <p>
+                There are currently no employee records available.
+                Add an employee to see their details here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Employee Leave Management System.
+            Designed for <span>Smarter Workforce Management.</span>
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

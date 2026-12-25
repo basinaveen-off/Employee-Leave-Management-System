@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Balance Management - ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f4f6fa);
+            color: #243447;
+            min-height: 100vh;
+            padding: 35px 5%;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #243447, #344e69);
+            color: white;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px rgba(36, 52, 71, 0.15);
+
+            animation: slideDown 0.7s ease;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(198, 40, 56, 0.17);
+            border-radius: 50%;
+            right: -50px;
+            top: -100px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .header h2 span {
+            color: #ff737e;
+        }
+
+        .header h3 {
+            color: #e0e7ef;
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .header-accent {
+            width: 55px;
+            height: 4px;
+            background: #c62838;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back {
+            display: inline-block;
+            color: white;
+            background: #c62838;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 11px 20px;
+            border-radius: 7px;
+
+            transition: all 0.3s ease;
+        }
+
+        .back:hover {
+            background: #e24453;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 14px rgba(198, 40, 56, 0.25);
+        }
+
+        /* ================= MAIN SECTION ================= */
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 14px rgba(36, 52, 71, 0.07);
+
+            animation: fadeUp 0.8s ease;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            box-shadow: 0 8px 22px rgba(36, 52, 71, 0.10);
+        }
+
+        .section h3 {
+            color: #243447;
+            font-size: 20px;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eef0f4;
+            position: relative;
+        }
+
+        .section h3::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 55px;
+            height: 2px;
+            background: #c62838;
+        }
+
+        /* ================= STATUS MESSAGES ================= */
+
+        .error-message {
+            background: #fff0f1;
+            color: #a51e2b;
+            padding: 14px 17px;
+            border-radius: 7px;
+            border-left: 4px solid #c62838;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.6;
+
+            animation: fadeUp 0.4s ease;
+        }
+
+        .success-message {
+            background: #edf8f1;
+            color: #176b3a;
+            padding: 14px 17px;
+            border-radius: 7px;
+            border-left: 4px solid #269b59;
+            margin-bottom: 22px;
+            font-size: 14px;
+            line-height: 1.6;
+
+            animation: fadeUp 0.4s ease;
+        }
+
+        /* ================= FORM ================= */
+
+        form {
+            margin-top: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        select,
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            background-color: #f9fafc;
+            color: #34495e;
+            font-size: 14px;
+            outline: none;
+
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        select:hover,
+        input[type="number"]:hover {
+            border-color: #c62838;
+        }
+
+        select:focus,
+        input[type="number"]:focus {
+            border-color: #c62838;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(198, 40, 56, 0.10);
+            transform: translateY(-1px);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* ================= UPDATE BUTTON ================= */
+
+        button {
+            padding: 13px 25px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #a51e2b, #801b26);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(198, 40, 56, 0.25);
+        }
+
+        button:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #e8a0a7;
+            outline-offset: 3px;
+        }
+
+        /* ================= TABLE SECTION ================= */
+
+        .table-section {
+            margin-top: 35px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 9px;
+            border: 1px solid #e4e8ed;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #243447;
+            color: white;
+            padding: 15px 13px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #e8ebef;
+            color: #526273;
+            font-size: 13px;
+        }
+
+        tbody tr {
+            transition: background-color 0.25s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #fff3f4;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ================= TABLE VALUES ================= */
+
+        td:nth-child(1) {
+            font-weight: 600;
+            color: #243447;
+        }
+
+        td:nth-child(3) {
+            color: #c62838;
+            font-weight: 600;
+        }
+
+        /* ================= TABLE FOOTER ================= */
+
+        footer {
+            text-align: center;
+            padding: 22px 10px;
+            color: #8290a0;
+            font-size: 12px;
+            margin-top: 20px;
+            border-top: 1px solid #dce2e9;
+        }
+
+        footer span {
+            color: #c62838;
+            font-weight: 600;
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 20px 15px;
+            }
+
+            .header {
+                padding: 25px 20px;
+            }
+
+            .header h2 {
+                font-size: 21px;
+            }
+
+            .section {
+                padding: 22px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            button {
+                width: 100%;
+            }
+
+        }
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+
+        <div class="header-content">
+
+            <h2>
+                Employee Leave <span>Management System</span>
+            </h2>
+
+            <div class="header-accent"></div>
+
+            <h3>
+                Leave Balance Management - {{ current_year }}
+            </h3>
+
+            <a href="/dashboard" class="back">
+                &#8592; Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN SECTION ================= -->
+
+    <div class="section">
+
+
+        <!-- ================= STATUS MESSAGES ================= -->
+
+        {% if request.query_params.get("message") == "Invalid leave allocation" %}
+
+            <p class="error-message">
+                Error: Total leave days cannot be less than the leaves
+                already used by this employee. Please enter a valid allocation.
+            </p>
+
+        {% elif request.query_params.get("message") == "Balance not found" %}
+
+            <p class="error-message">
+                Error: Leave balance record not found for the selected employee and leave type.
+            </p>
+
+        {% elif request.query_params.get("message") == "Balance updated" %}
+
+            <p class="success-message">
+                Success: Employee leave balance updated successfully!
+            </p>
+
+        {% endif %}
+
+
+        <!-- ================= UPDATE BALANCE FORM ================= -->
+
+        <h3>Update Employee Leave Balance</h3>
+
+        <form action="/update_leave_balance" method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label for="emp_id">
+                        Select Employee
+                    </label>
+
+                    <select name="emp_id" id="emp_id" required>
+
+                        <option value="">
+                            Select Employee
+                        </option>
+
+                        {% for employee in employees %}
+
+                            <option value="{{ employee.emp_id }}">
+                                {{ employee.name }} (ID: {{ employee.emp_id }})
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="lv_type">
+                        Select Leave Type
+                    </label>
+
+                    <select name="lv_type" id="lv_type" required>
+
+                        <option value="">
+                            Select Leave Type
+                        </option>
+
+                        <option value="Casual Leave">
+                            Casual Leave
+                        </option>
+
+                        <option value="Sick Leave">
+                            Sick Leave
+                        </option>
+
+                        <option value="Earned Leave">
+                            Earned Leave
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="total_lvs">
+                        Total Leave Days
+                    </label>
+
+                    <input
+                        type="number"
+                        id="total_lvs"
+                        name="total_lvs"
+                        min="0"
+                        placeholder="Enter total leave days"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button type="submit">
+                Update Leave Balance &#8594;
+            </button>
+
+        </form>
+
+
+        <!-- ================= BALANCE TABLE ================= -->
+
+        <div class="table-section">
+
+            <h3>
+                Employee Leave Balances
+            </h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Leave Type</th>
+                            <th>Total Leaves</th>
+                            <th>Used Leaves</th>
+                            <th>Available Leaves</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for employee in employees %}
+
+                            {% for balance in leave_balances %}
+
+                                {% if balance.emp_id == employee.emp_id %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ employee.emp_id }}
+                                    </td>
+
+                                    <td>
+                                        {{ employee.name }}
+                                    </td>
+
+                                    <td>
+                                        {{ balance.lv_type }}
+                                    </td>
+
+                                    <td>
+                                        {{ balance.total_lvs }}
+                                    </td>
+
+                                    <td>
+                                        {{ balance.used_lvs }}
+                                    </td>
+
+                                    <td>
+                                        {{ balance.total_lvs - balance.used_lvs }}
+                                    </td>
+
+                                </tr>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Employee Leave Management System.
+            Designed for <span>Smarter Workforce Management.</span>
+        </p>
+
+    </footer>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Employee - ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #243447;
+            --navy-light: #344e69;
+            --red: #c62838;
+            --red-dark: #a51e2b;
+            --background: #f3f6fa;
+            --text: #34495e;
+            --muted: #8390a0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* ================= NAVIGATION BAR ================= */
+
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 9px;
+            background: var(--red);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 21px;
+            box-shadow: 0 4px 12px rgba(198, 40, 56, 0.3);
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #ff737e;
+        }
+
+        .nav-label {
+            color: #d5dfe9;
+            font-size: 13px;
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 35px 5%;
+        }
+
+        /* ================= WELCOME HEADER ================= */
+
+        .welcome-section {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #243447, #344e69);
+            color: white;
+            padding: 30px 35px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 20px rgba(36, 52, 71, 0.14);
+
+            animation: slideDown 0.7s ease;
+        }
+
+        .welcome-section::after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            background: rgba(198, 40, 56, 0.16);
+            border-radius: 50%;
+            right: -45px;
+            top: -95px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ff9aa1;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section h1 span {
+            color: #ff737e;
+        }
+
+        .welcome-section p {
+            color: #d5dfe9;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 23px;
+            padding: 11px 19px;
+            background: var(--navy);
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--red);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 13px rgba(198, 40, 56, 0.2);
+        }
+
+        /* ================= FORM CONTAINER ================= */
+
+        .form-container {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(36, 52, 71, 0.07);
+
+            animation: fadeUp 0.8s ease;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-container:hover {
+            box-shadow: 0 9px 24px rgba(36, 52, 71, 0.10);
+        }
+
+        .form-heading {
+            color: var(--navy);
+            font-size: 21px;
+            margin-bottom: 10px;
+            padding-bottom: 13px;
+            border-bottom: 2px solid #eef0f4;
+            position: relative;
+        }
+
+        .form-heading::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 55px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .form-description {
+            color: #788696;
+            font-size: 13px;
+            line-height: 1.7;
+            margin: 17px 0 25px;
+        }
+
+        /* ================= EMPLOYEE ID ================= */
+
+        .employee-id {
+            display: inline-block;
+            padding: 9px 14px;
+            background: #fff0f1;
+            color: var(--red-dark);
+            border: 1px solid #f2c5ca;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 23px;
+        }
+
+        /* ================= PROFILE PHOTO ================= */
+
+        .photo-section {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 17px;
+            margin-bottom: 25px;
+            background: #f7f8fb;
+            border-radius: 9px;
+            border: 1px solid #edf0f4;
+        }
+
+        .photo-preview {
+            width: 75px;
+            height: 75px;
+            min-width: 75px;
+            border: 3px solid #c62838;
+            border-radius: 50%;
+            padding: 3px;
+            object-fit: cover;
+            background: white;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .photo-preview:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 13px rgba(198, 40, 56, 0.2);
+        }
+
+        .photo-placeholder {
+            width: 75px;
+            height: 75px;
+            min-width: 75px;
+            border: 3px solid #c62838;
+            border-radius: 50%;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .photo-details h3 {
+            color: var(--navy);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .photo-details p {
+            color: #8290a0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* ================= FORM FIELDS ================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 21px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            transition: color 0.3s ease;
+        }
+
+        .required {
+            color: var(--red);
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            background: #f9fafc;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        input:hover {
+            border-color: var(--red);
+        }
+
+        input:focus {
+            border-color: var(--red);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(198, 40, 56, 0.10);
+            transform: translateY(-1px);
+        }
+
+        input::placeholder {
+            color: #a0aab5;
+            font-size: 13px;
+        }
+
+        .field-hint {
+            color: #8b96a4;
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        /* ================= FORM BUTTONS ================= */
+
+        .form-actions {
+            display: flex;
+            gap: 13px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .update-btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 20px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .update-btn:hover {
+            background: linear-gradient(135deg, #e24453, #a51e2b);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 17px rgba(198, 40, 56, 0.25);
+        }
+
+        .update-btn:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        .cancel-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 14px 22px;
+            background: #edf0f4;
+            color: var(--navy);
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .cancel-btn:hover {
+            background: #dce3ec;
+            transform: translateY(-2px);
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #e8a0a7;
+            outline-offset: 3px;
+        }
+
+        /* ================= INFORMATION PANEL ================= */
+
+        .info-banner {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            background: #fff0f1;
+            border-left: 4px solid var(--red);
+            padding: 17px 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .info-icon {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            background: var(--red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .info-content h3 {
+            font-size: 13px;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .info-content p {
+            color: #78656a;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: var(--navy);
+            color: #d5dfe9;
+            text-align: center;
+            padding: 21px;
+            margin-top: 30px;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #ff737e;
+            font-weight: 600;
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(20px);
+            }
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .brand h2 {
+                font-size: 17px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .container {
+                padding: 23px 15px;
+            }
+
+            .welcome-section {
+                padding: 25px 21px;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+
+            .form-container {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .update-btn,
+            .cancel-btn {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .photo-section {
+                padding: 13px;
+            }
+        }
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <div class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                E
+            </div>
+
+            <h2>
+                ELMS <span>PORTAL</span>
+            </h2>
+
+        </div>
+
+        <span class="nav-label">
+            Administration Workspace
+        </span>
+
+    </div>
+
+
+    <div class="container">
+
+
+        <!-- ================= WELCOME SECTION ================= -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <div class="welcome-tag">
+                    EMPLOYEE MANAGEMENT
+                </div>
+
+                <h1>
+                    Edit <span>Employee Details</span>
+                </h1>
+
+                <p>
+                    Update employee profile information and maintain
+                    accurate employee records through the ELMS
+                    administration portal.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BACK BUTTON ================= -->
+
+        <a href="/all_emp" class="back-btn">
+            &#8592; Back to Employees
+        </a>
+
+
+        <!-- ================= EDIT FORM ================= -->
+
+        <div class="form-container">
+
+
+            <h2 class="form-heading">
+                Update Employee Information
+            </h2>
+
+            <p class="form-description">
+                Modify the employee details below and submit
+                the form to save the updated information.
+            </p>
+
+
+            <!-- EMPLOYEE ID -->
+
+            <div class="employee-id">
+                EMPLOYEE ID: #{{ employee.emp_id }}
+            </div>
+
+
+            <!-- CURRENT EMPLOYEE PHOTO -->
+
+            <div class="photo-section">
+
+                {% if employee.image %}
+
+                    <img
+                        src="{{ employee.image }}"
+                        alt="{{ employee.name }}'s Photo"
+                        class="photo-preview"
+                    >
+
+                {% else %}
+
+                    <div class="photo-placeholder">
+                        {{ employee.name[0]|upper }}
+                    </div>
+
+                {% endif %}
+
+
+                <div class="photo-details">
+
+                    <h3>Employee Profile</h3>
+
+                    <p>
+                        Current profile information for
+                        {{ employee.name }}.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPLOYEE UPDATE FORM -->
+
+            <form method="POST" action="/edit-emp/{{ employee.emp_id }}">
+
+                <div class="form-grid">
+
+
+                    <!-- EMPLOYEE NAME -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Employee Name <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ employee.name }}"
+                            placeholder="Enter employee name"
+                            maxlength="100"
+                            required
+                        >
+
+                        <p class="field-hint">
+                            Enter the employee's full name.
+                        </p>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address <span class="required">*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ employee.email }}"
+                            placeholder="Enter email address"
+                            maxlength="100"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <p class="field-hint">
+                            Use a valid and unique email address.
+                        </p>
+
+                    </div>
+
+
+                    <!-- PROFILE PHOTO URL -->
+
+                    <div class="form-group full-width">
+
+                        <label for="image">
+                            Employee Photo URL
+                        </label>
+
+                        <input
+                            type="text"
+                            id="image"
+                            name="image"
+                            value="{{ employee.image or '' }}"
+                            placeholder="Paste employee photo URL"
+                        >
+
+                        <p class="field-hint">
+                            Enter the employee's profile image URL.
+                            This field can be left empty.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions">
+
+                    <button type="submit" class="update-btn">
+                        Update Employee &#8594;
+                    </button>
+
+                    <a href="/all_emp" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- INFORMATION PANEL -->
+
+            <div class="info-banner">
+
+                <div class="info-icon">
+                    !
+                </div>
+
+                <div class="info-content">
+
+                    <h3>Important Information</h3>
+
+                    <p>
+                        Please verify the employee's name and email address
+                        before saving. The email address must be unique.
+                        Changes will be reflected in the employee records
+                        after a successful update.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+                &copy; 2026 Employee Leave Management System.
+                Designed for <span>Smarter Workforce Management.</span>
+            </p>
+
+        </footer>
+
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Holiday Management - ELMS</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f7, #f4f6fa);
+            color: #243447;
+            min-height: 100vh;
+        }
+
+        /* ================= HEADER ================= */
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(120deg, #243447, #344e69);
+            color: white;
+            padding: 30px 7%;
+            box-shadow: 0 4px 15px rgba(36, 52, 71, 0.15);
+
+            animation: slideDown 0.7s ease;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: rgba(198, 40, 56, 0.17);
+            border-radius: 50%;
+            right: -55px;
+            top: -110px;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h2 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .header h2 span {
+            color: #ff737e;
+        }
+
+        .header p {
+            color: #d5dfe9;
+            font-size: 15px;
+        }
+
+        .header-accent {
+            width: 55px;
+            height: 4px;
+            background: #c62838;
+            border-radius: 5px;
+            margin-top: 16px;
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            background: #243447;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #c62838;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 14px rgba(198, 40, 56, 0.22);
+        }
+
+        /* ================= PANELS ================= */
+
+        .panel {
+            position: relative;
+            background: white;
+            padding: 30px;
+            margin-bottom: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(36, 52, 71, 0.07);
+
+            animation: fadeUp 0.8s ease;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .panel:hover {
+            box-shadow: 0 9px 24px rgba(36, 52, 71, 0.11);
+        }
+
+        .panel h2 {
+            color: #243447;
+            font-size: 21px;
+            margin-bottom: 23px;
+            padding-bottom: 13px;
+            border-bottom: 2px solid #eef0f4;
+            position: relative;
+        }
+
+        .panel h2::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 55px;
+            height: 2px;
+            background: #c62838;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            color: #34495e;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #d5dce5;
+            border-radius: 7px;
+            background: #f9fafc;
+            color: #34495e;
+            font-size: 14px;
+            outline: none;
+
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease,
+                        background-color 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #c62838;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #c62838;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(198, 40, 56, 0.10);
+            transform: translateY(-1px);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        input::placeholder {
+            color: #a0aab5;
+            font-size: 13px;
+        }
+
+        /* ================= ADD HOLIDAY BUTTON ================= */
+
+        .add-btn {
+            padding: 13px 24px;
+            background: linear-gradient(135deg, #c62838, #a51e2b);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(135deg, #a51e2b, #801b26);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(198, 40, 56, 0.25);
+        }
+
+        .add-btn:active {
+            transform: scale(0.98);
+            box-shadow: none;
+        }
+
+        /* ================= STATUS MESSAGES ================= */
+
+        .message {
+            padding: 14px 17px;
+            margin-bottom: 22px;
+            border-radius: 7px;
+            background: #edf8f1;
+            color: #176b3a;
+            border-left: 4px solid #269b59;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+
+            animation: fadeUp 0.4s ease;
+        }
+
+        .error {
+            background: #fff0f1;
+            color: #a51e2b;
+            border-left-color: #c62838;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e4e8ed;
+            border-radius: 9px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: #243447;
+            color: white;
+            padding: 16px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #e8ebef;
+            color: #526273;
+            font-size: 13px;
+        }
+
+        tbody tr {
+            transition: background-color 0.25s ease;
+        }
+
+        tbody tr:hover {
+            background: #fff3f4;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            color: #243447;
+        }
+
+        /* ================= HOLIDAY TYPE LABELS ================= */
+
+        .holiday-type {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .public {
+            background: #fff0f1;
+            color: #a51e2b;
+            border: 1px solid #f2c5ca;
+        }
+
+        .company {
+            background: #eaf0f8;
+            color: #243f61;
+            border: 1px solid #cbd8e8;
+        }
+
+        /* ================= DELETE BUTTON ================= */
+
+        .delete-form {
+            margin: 0;
+        }
+
+        .delete-btn {
+            padding: 9px 15px;
+            background: #c62838;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #a51e2b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(198, 40, 56, 0.22);
+        }
+
+        .delete-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ================= EMPTY STATE ================= */
+
+        .empty {
+            text-align: center;
+            color: #8290a0;
+            padding: 30px !important;
+            font-size: 14px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            text-align: center;
+            padding: 22px 10px;
+            color: #8290a0;
+            font-size: 12px;
+            margin-top: 20px;
+            border-top: 1px solid #dce2e9;
+        }
+
+        footer span {
+            color: #c62838;
+            font-weight: 600;
+        }
+
+        /* ================= ANIMATIONS ================= */
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================= RESPONSIVE DESIGN ================= */
+
+        @media(max-width: 600px) {
+
+            .header {
+                padding: 23px 20px;
+            }
+
+            .header h2 {
+                font-size: 21px;
+            }
+
+            .container {
+                margin: 22px auto;
+                padding: 0 14px;
+            }
+
+            .panel {
+                padding: 22px 17px;
+            }
+
+            .panel h2 {
+                font-size: 19px;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+        }
+
+        /* ================= ACCESSIBILITY ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="header">
+
+        <div class="header-content">
+
+            <h2>
+                Employee Leave <span>Management System</span>
+            </h2>
+
+            <p>
+                Holiday Management
+            </p>
+
+            <div class="header-accent"></div>
+
+        </div>
+
+    </div>
+
+    <div class="container">
+
+        <!-- ================= BACK BUTTON ================= -->
+
+        <a href="/dashboard" class="back-link">
+            &#8592; Back to Admin Dashboard
+        </a>
+
+        <!-- ================= ADD HOLIDAY PANEL ================= -->
+
+        <div class="panel">
+
+            <h2>Add New Holiday</h2>
+
+            <!-- STATUS MESSAGES -->
+
+            {% set message = request.query_params.get("message", "") %}
+
+            {% if message == "Holiday added" or message == "Holiday deleted" %}
+
+                <div class="message">
+                    {{ message }} successfully.
+                </div>
+
+            {% elif message %}
+
+                <div class="message error">
+                    {{ message }}
+                </div>
+
+            {% endif %}
+
+            <!-- HOLIDAY FORM -->
+
+            <form action="/add_holiday" method="POST">
+
+                <div class="form-group">
+
+                    <label for="holiday_name">
+                        Holiday Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="holiday_name"
+                        name="holiday_name"
+                        placeholder="Example: Sankranti"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="holiday_date">
+                        Holiday Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="holiday_date"
+                        name="holiday_date"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="holiday_type">
+                        Holiday Type
+                    </label>
+
+                    <select
+                        name="holiday_type"
+                        id="holiday_type"
+                        required
+                    >
+
+                        <option value="">
+                            Select Holiday Type
+                        </option>
+
+                        <option value="Public">
+                            Public Holiday
+                        </option>
+
+                        <option value="Company">
+                            Company Holiday
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Add Holiday
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- ================= SAVED HOLIDAYS PANEL ================= -->
+
+        <div class="panel">
+
+            <h2>Saved Holidays</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Holiday Name</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for holiday in holidays %}
+
+                        <tr>
+
+                            <td>
+                                {{ holiday.holiday_id }}
+                            </td>
+
+                            <td>
+                                {{ holiday.holiday_name }}
+                            </td>
+
+                            <td>
+                                {{ holiday.holiday_date }}
+                            </td>
+
+                            <td>
+
+                                {% if holiday.holiday_type == "Public" %}
+
+                                    <span class="holiday-type public">
+                                        Public
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="holiday-type company">
+                                        Company
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <form
+                                    action="/delete_holiday/{{ holiday.holiday_id }}"
+                                    method="POST"
+                                    class="delete-form"
+                                >
+
+                                    <button
+                                        class="delete-btn"
+                                        type="submit"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="5" class="empty">
+                                No holidays added yet.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer>
+
+            <p>
+                &copy; 2026 Employee Leave Management System.
+                Designed for <span>Smarter Workforce Management.</span>
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
